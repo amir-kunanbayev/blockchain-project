@@ -3,7 +3,7 @@ from mycrypto.sha256 import sha256
 def hash_records(records):
     hashes = []
     for record in records:
-        hashes.append(sha256(record))
+        hashes.append(sha256(str(record)))
     return hashes
 
 def next_level(level):
@@ -37,7 +37,7 @@ def merkle_proof(records, index):
     return proof
 
 def verify_proof(record, proof, root):
-    current = sha256(record)
+    current = sha256(str(record))
     for side, neighbour in proof:
         if side == "right":
             current = sha256(current + neighbour)

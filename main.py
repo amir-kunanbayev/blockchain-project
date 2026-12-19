@@ -98,6 +98,8 @@ def main():
         miner = sys.argv[1]
     else:
         miner = input("Miner name: ")
+    while miner.strip() == "":
+        miner = input("Miner name cannot be empty: ")
     if len(sys.argv) > 2:
         filename = sys.argv[2]
     else:
@@ -123,8 +125,8 @@ def main():
                 break
             else:
                 print("Wrong choice")
-        except ValueError:
-            print("The file is not correct JSON, fix it and press Enter")
+        except (ValueError, KeyError, TypeError):
+            print("The file is broken, fix it and press Enter")
             input()
 
 if __name__ == "__main__":
