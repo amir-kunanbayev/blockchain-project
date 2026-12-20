@@ -38,5 +38,12 @@ class TestVerify(unittest.TestCase):
             block["hash"] = block_hash(block["header"])
         self.assertEqual(verify_chain(self.blocks), "Block 3: hash does not start with 00")
 
+    def test_empty_chain(self):
+        self.assertEqual(verify_chain([]), "No genesis block")
+
+    def test_missing_nonce(self):
+        del self.blocks[1]["header"]["nonce"]
+        self.assertEqual(verify_chain(self.blocks), "Block 1: missing nonce")
+
 if __name__ == "__main__":
     unittest.main()

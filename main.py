@@ -45,6 +45,9 @@ def show_waiting(filename):
 
 def mine(filename, miner):
     data = load_data(filename)
+    if len(data["blocks"]) == 0:
+        print("No genesis block")
+        return
     block = mine_block(data, miner)
     save_data(filename, data)
     print("Block number:", block["header"]["number"])

@@ -8,6 +8,9 @@ def verify_chain(blocks):
     for i in range(len(blocks)):
         block = blocks[i]
         header = block["header"]
+        for name in ["number", "time", "previous_hash", "merkle_root", "miner", "nonce"]:
+            if name not in header:
+                return "Block " + str(i) + ": missing " + name
         if header["number"] != i:
             return "Block " + str(i) + ": wrong block number"
         if header["previous_hash"] != previous_hash:
