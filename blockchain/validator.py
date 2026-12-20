@@ -2,6 +2,8 @@ from blockchain.merkle import merkle_root
 from blockchain.block import block_hash
 
 def verify_chain(blocks):
+    if len(blocks) == 0:
+        return "No genesis block"
     previous_hash = "0" * 64
     for i in range(len(blocks)):
         block = blocks[i]
