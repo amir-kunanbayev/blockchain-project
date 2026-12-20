@@ -9,7 +9,7 @@ AUTHOR = "Amir Kunanbayev"
 def show_menu(miner, filename):
     data = load_data(filename)
     print()
-    print("=== My Blockchain ===   author: " + AUTHOR + "   interface: automatic")
+    print("=== My Blockchain ===   author: " + AUTHOR + "   interface: handmadee")
     print("Miner: " + miner + "   file: " + filename + "   blocks: " + str(len(data["blocks"])))
     print("1. Add a record")
     print("2. Show waiting records")
